@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Conta d'Água | HidroSmart</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+  <!-- ===================== CABEÇALHO / MENU ===================== -->
+  <header class="cabecalho">
+    <div class="container">
+      <a href="index.html" class="marca">
+        <img src="css/imagens/WhatsApp Image 2026-12-05 at 17.01.15.jpeg" alt="Logo Hidrosmart" class="logo-marca">
+        Hidrosmart
+      </a>
+      <nav>
+        <ul class="menu">
+          <li><a href="index.html">Início</a></li>
+          <li><a href="calculadora.html" class="ativo">Calculadora</a></li>
+          <li><a href="sobre.html">Sobre</a></li>
+          <li><a href="dicas.html">Dicas</a></li>
+          <li><a href="contato.html">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================== CALCULADORA E REGISTRO UNIFICADOS ===================== -->
+    <section class="secao">
+      <div class="container">
+
+        <h1>Calculadora de Conta d'Água</h1>
+        <p class="texto-suave">Informe as leituras do hidrômetro (ou o consumo direto), a data e o horário para calcular o custo e alimentar o monitoramento diário.</p>
+
+        <form id="form-conta" class="formulario" novalidate>
+          <div id="mensagem-erro" class="erro" role="alert"></div>
+
+          <div class="campos">
+            <div class="grupo">
+              <label for="leitura-anterior">Leitura anterior (m³)</label>
+              <input type="number" id="leitura-anterior" value="0" step="0.01" min="0" placeholder="Ex.: 120">
+            </div>
+
+            <div class="grupo">
+              <label for="leitura-atual">Leitura atual / gasto (m³) *</label>
+              <input type="number" id="leitura-atual" value="" step="0.01" min="0" placeholder="Ex.: 0.25 ou 145" required>
+            </div>
+
+            <div class="grupo">
+              <label for="taxa-fixa">Taxa fixa / serviços (R$)</label>
+              <input type="number" id="taxa-fixa" value="0" step="0.01" min="0">
+            </div>
+
+            <div class="grupo">
+              <label for="data-consumo">Data *</label>
+              <input type="date" id="data-consumo" required>
+            </div>
+
+            <div class="grupo">
+              <label for="horario-consumo">Horário *</label>
+              <input type="time" id="horario-consumo" required>
+            </div>
+          </div>
+
+          <div class="acoes-form">
+            <button type="submit" class="botao-form">Calcular e registrar</button>
+            <button type="button" id="botao-limpar" class="botao-form botao-secundario">Limpar</button>
+          </div>
+
+          <p class="dica">💡 Dica: para registrar um gasto avulso do dia (ex.: 250 litros = <strong>0,25 m³</strong>), mantenha <strong>0</strong> na leitura anterior e informe o volume gasto na leitura atual.</p>
+        </form>
+
+        <!-- ===================== RESULTADO DA SIMULAÇÃO ===================== -->
+        <div id="resultado" class="resultado">
+          <h2>Resultado da simulação</h2>
+
+          <p class="consumo-destaque">Consumo registrado: <strong id="res-consumo">—</strong></p>
+
+          <div class="linhas">
+            <div class="linha"><span>Data e horário</span><strong id="res-data-hora">—</strong></div>
+            <div class="linha"><span>Valor da água</span><strong id="res-agua">—</strong></div>
+            <div class="linha"><span>Valor do esgoto</span><strong id="res-esgoto">—</strong></div>
+            <div class="linha"><span>Taxa fixa / serviços</span><strong id="res-taxa">—</strong></div>
+          </div>
+
+          <div class="total"><span>Total estimado</span><span id="res-total">—</span></div>
+
+          <p class="nota">⚠️ Os valores calculados servem como estimativa com base nas tarifas fixas do sistema. Contas reais podem incluir faixas progressivas de cobrança e outros tributos.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================== PREVISÃO, INFOGRÁFICO E HISTÓRICO ===================== -->
+    <section class="secao secao-clara">
+      <div class="container">
+
+        <h2>Monitoramento Diário e Previsão Mensal</h2>
+        <p class="texto-suave">Lançamentos realizados na mesma data são somados em uma única diária para gerar o gráfico diário, identificar o horário de pico e projetar o gasto mensal.</p>
+
+        <!-- PREVISÃO DE GASTO MENSAL -->
+        <div class="painel-consumo">
+          <h2>📈 Previsão para o Mês</h2>
+          <div id="previsao-conteudo"></div>
+        </div>
+
+        <!-- INFOGRÁFICO (HORÁRIO DE PICO + DIÁRIAS SOMADAS) -->
+        <div class="painel-consumo">
+          <h2>💧 Infográfico de Consumo</h2>
+          <div id="infografico-conteudo"></div>
+        </div>
+
+        <!-- HISTÓRICO DE LANÇAMENTOS -->
+        <div class="painel-consumo">
+          <div class="cabecalho-painel">
+            <h2>🕒 Histórico de Lançamentos</h2>
+            <button type="button" id="botao-limpar-registros" class="botao-form botao-secundario">Apagar histórico</button>
+          </div>
+          <div id="lista-registros" class="linhas"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================== COMO FUNCIONA ===================== -->
+    <section class="secao">
+      <div class="container">
+        <h2>Como o cálculo é feito</h2>
+        <ul class="lista-simples">
+          <li><strong>Consumo (m³)</strong> = leitura atual − leitura anterior do hidrômetro;</li>
+          <li><strong>Valor da água</strong> = consumo × tarifa fixa por m³;</li>
+          <li><strong>Valor do esgoto</strong> = % fixo de esgoto × valor da água;</li>
+          <li><strong>Total estimado</strong> = valor da água + valor do esgoto + taxa fixa;</li>
+          <li><strong>Diária consolidada</strong> = soma de todos os gastos registrados na mesma data;</li>
+          <li><strong>Previsão mensal</strong> = média das diárias do mês × total de dias do mês de referência.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== RODAPÉ ===================== -->
+  <footer class="rodape">
+    <div class="container">
+      <p>2026 Hidrosmart</p>
+      <p>Desenvolvido para ajudar você a acompanhar seus gastos com água, analisar contas anteriores e planejar suas próximas despesas.</p>
+      <p>✉️ E-mail: <a href="mailto:interdisciplinar725@gmail.com">interdisciplinar725@gmail.com</a> | 📸 Instagram: <a href="https://instagram.com/intersmart.com.br" target="_blank" rel="noopener noreferrer">@intersmart.com.br</a></p>
+    </div>
+  </footer>
+
+  <!-- ===================== SCRIPTS MVC ===================== -->
+  <script src="js/model/CalculadoraModel.js"></script>
+  <script src="js/view/CalculadoraView.js"></script>
+  <script src="js/controller/CalculadoraController.js"></script>
+</body>
+</html>

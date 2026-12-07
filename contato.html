@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contato | HidroSmart</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+  <!-- ===================== CABEÇALHO / MENU ===================== -->
+  <header class="cabecalho">
+    <div class="container">
+      <a href="index.html" class="marca">
+        <img src="css/imagens/WhatsApp Image 2026-12-05 at 17.01.15.jpeg" alt="Logo Hidrosmart" class="logo-marca">
+        Hidrosmart
+      </a>
+      <nav>
+        <ul class="menu">
+          <li><a href="index.html">Início</a></li>
+          <li><a href="calculadora.html">Calculadora</a></li>
+          <li><a href="sobre.html">Sobre</a></li>
+          <li><a href="dicas.html">Dicas</a></li>
+          <li><a href="contato.html" class="ativo">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="secao">
+      <div class="container">
+
+        <h1>Contato</h1>
+        <p class="texto-suave">Escolha o canal de sua preferência ou envie uma mensagem pelo formulário abaixo.</p>
+
+        <div class="duas-colunas">
+          <div>
+            <h2>Canais de atendimento</h2>
+            <ul class="lista-contato">
+              <li><strong>📞 Telefone:</strong> (11)99791-1538</li>
+              <li><strong>✉️ E-mail:</strong> interdisciplinar725@gmail.com</li>
+              <li><strong>📸 Instagram:</strong> @intersmart.com.br</li>
+            </ul>
+          </div>
+          <div>
+            <h2>Envie uma mensagem</h2>
+            <form id="form-contato" class="formulario" novalidate>
+              <div id="erro-contato" class="erro" role="alert"></div>
+              <div class="grupo">
+                <label for="nome">Nome</label>
+                <input type="text" id="nome" placeholder="Seu nome completo" required>
+              </div>
+              <div class="grupo">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" placeholder="seu@email.com" required>
+              </div>
+              <div class="grupo">
+                <label for="mensagem">Mensagem</label>
+                <textarea id="mensagem" rows="5" placeholder="Escreva aqui a sua mensagem..." required></textarea>
+              </div>
+              <button type="submit" class="botao-form">Enviar mensagem</button>
+              <p id="msg-sucesso" class="sucesso">Recurso não disponível por enquanto...</p>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== RODAPÉ ===================== -->
+  <footer class="rodape">
+    <div class="container">
+      <p>2026 Hidrosmart</p>
+      <p>Desenvolvido para ajudar você a acompanhar seus gastos com água, analisar contas anteriores e planejar suas próximas despesas.</p>
+      <p>✉️ E-mail: <a href="mailto:interdisciplinar725@gmail.com">interdisciplinar725@gmail.com</a> | 📸 Instagram: <a href="https://instagram.com/intersmart.com.br" target="_blank" rel="noopener noreferrer">@intersmart.com.br</a></p>
+    </div>
+  </footer>
+
+  <!-- ===================== SCRIPTS MVC ===================== -->
+  <script src="js/model/ContatoModel.js"></script>
+  <script src="js/view/ContatoView.js"></script>
+  <script src="js/controller/ContatoController.js"></script>
+</body>
+</html>
