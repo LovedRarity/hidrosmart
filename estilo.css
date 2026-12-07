@@ -1,0 +1,592 @@
+/* ============================================================
+   1. RESET E VARIÁVEIS
+   ============================================================ */
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --cor-principal: #087eaa;
+  --cor-escura: #075985;
+  --cor-fundo: #f1f7fa;
+  --cor-texto: #183344;
+  --cor-texto-suave: #647987;
+  --borda: #d6e2e8;
+}
+
+/* ============================================================
+   2. ESTRUTURA BASE E RODAPÉ FIXO NA BASE (STICKY FOOTER)
+   ============================================================ */
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.6;
+}
+
+main {
+  flex: 1;
+}
+
+.container {
+  width: min(1100px, 92%);
+  margin: 0 auto;
+}
+
+a {
+  color: var(--cor-escura);
+}
+
+/* ============================================================
+   3. CABEÇALHO E NAVEGAÇÃO
+   ============================================================ */
+.cabecalho {
+  background: #ffffff;
+  box-shadow: 0 2px 10px #1232;
+  position: relative;
+}
+
+.cabecalho > .container {
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 12px 0;
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--cor-escura);
+  text-decoration: none;
+}
+
+.logo-marca {
+  height: 2.4rem;
+  width: 2.4rem;
+  object-fit: contain;
+  border-radius: 50%;
+  background: #ffffff;
+  padding: 3px;
+}
+
+.menu {
+  display: flex;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex-wrap: wrap;
+}
+
+.menu a {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--cor-texto);
+  font-weight: 600;
+}
+
+.menu a:hover,
+.menu a.ativo {
+  background: #e0f2fe;
+  color: var(--cor-escura);
+}
+
+/* ============================================================
+   4. TIPOGRAFIA E SEÇÕES
+   ============================================================ */
+h1 {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  line-height: 1.2;
+  margin: 0 0 12px;
+}
+
+h2 {
+  margin-top: 0;
+  color: var(--cor-escura);
+}
+
+.texto-suave {
+  color: var(--cor-texto-suave);
+  margin-top: 0;
+}
+
+.hero {
+  padding-top: 30px;
+  padding-bottom: 30px;
+}
+
+.secao {
+  padding: 48px 0;
+}
+
+.secao-clara {
+  background: #ffffff;
+  border-top: 1px solid var(--borda);
+  border-bottom: 1px solid var(--borda);
+}
+
+.secao-interna {
+  margin-top: 36px;
+}
+
+.duas-colunas {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 32px;
+  margin-top: 28px;
+}
+
+.lista-simples,
+.lista-contato {
+  padding-left: 22px;
+}
+
+/* ============================================================
+   5. CARTÕES DE NAVEGAÇÃO E DICAS
+   ============================================================ */
+.cartoes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 24px;
+  background: #ffffff;
+}
+
+.cartao {
+  display: flex;
+  flex-direction: column;
+  min-height: 145px;
+  margin-top: 0;
+  padding: 16px;
+  background: #c0d8e7;
+  border: 1px solid #484848;
+  border-radius: 14px;
+  box-shadow: none;
+  text-decoration: none;
+  color: var(--cor-texto);
+  transition: 0.2s;
+}
+
+.cartao:hover {
+  background: #b2d6ec;
+  transform: translateY(-3px);
+}
+
+.icone {
+  font-size: 1.5rem;
+  margin-bottom: 8px;
+}
+
+.cartao h3 {
+  font-size: 1rem;
+  margin: 0 0 8px;
+  color: #000000;
+}
+
+.cartao p {
+  font-size: 0.85rem;
+  color: #000000;
+  margin: 0 0 8px;
+}
+
+.link {
+  color: #42a5f5;
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-top: auto;
+}
+
+.tag {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #e0f2fe;
+  color: var(--cor-escura);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* ============================================================
+   6. FORMULÁRIOS, PAINÉIS E BOTÕES
+   ============================================================ */
+.formulario,
+.resultado,
+.painel-consumo {
+  background: #ffffff;
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 5px 18px #1231;
+  margin-top: 24px;
+}
+
+.cabecalho-painel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cabecalho-painel h2 {
+  margin: 0;
+}
+
+.campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.grupo label {
+  font-weight: 700;
+}
+
+.grupo input,
+.grupo select,
+.grupo textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #bdcbd3;
+  border-radius: 8px;
+  font: inherit;
+  color: var(--cor-texto);
+  background: #ffffff;
+}
+
+.grupo input:focus,
+.grupo select:focus,
+.grupo textarea:focus {
+  outline: 2px solid #7dd3fc;
+  border-color: var(--cor-principal);
+}
+
+.grupo input[readonly] {
+  background: #e2e8f0;
+  color: var(--cor-texto-suave);
+  cursor: not-allowed;
+  border-color: #cbd5e1;
+}
+
+.grupo input[readonly]:focus {
+  outline: none;
+  border-color: #cbd5e1;
+}
+
+.acoes-form {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.botao,
+.botao-form {
+  display: inline-block;
+  border: 0;
+  border-radius: 8px;
+  padding: 12px 20px;
+  background: var(--cor-principal);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.botao:hover,
+.botao-form:hover {
+  background: var(--cor-escura);
+}
+
+.botao-secundario {
+  background: #647987;
+}
+
+.botao-secundario:hover {
+  background: #475569;
+}
+
+.link-botao {
+  margin-top: 12px;
+}
+
+.dica,
+.nota {
+  font-size: 0.92rem;
+  color: var(--cor-texto-suave);
+  margin-top: 18px;
+}
+
+/* ============================================================
+   7. RESULTADOS E ALERTAS
+   ============================================================ */
+.resultado {
+  display: none;
+}
+
+.resultado.visivel {
+  display: block;
+}
+
+.consumo-destaque {
+  font-size: 1.1rem;
+}
+
+.linhas {
+  border-top: 1px solid var(--borda);
+  margin-top: 18px;
+}
+
+.linha,
+.total {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--borda);
+}
+
+.total {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--cor-escura);
+  border: 0;
+}
+
+.erro {
+  display: none;
+  color: #b91c1c;
+  background: #fee2e2;
+  border-radius: 8px;
+  padding: 10px;
+  margin-bottom: 14px;
+}
+
+.sucesso {
+  display: none;
+  color: #166534;
+  background: #dcfce7;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+/* ============================================================
+   8. PREVISÃO MENSAL, INFOGRÁFICO E HISTÓRICO
+   ============================================================ */
+.cards-previsao {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.card-metrica {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  background: var(--cor-fundo);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+}
+
+.card-metrica-destaque {
+  background: #e0f2fe;
+  border-color: #7dd3fc;
+}
+
+.metrica-rotulo {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--cor-texto-suave);
+}
+
+.metrica-valor {
+  font-size: 1.35rem;
+  color: var(--cor-escura);
+}
+
+.card-metrica small {
+  color: var(--cor-texto-suave);
+  font-size: 0.85rem;
+}
+
+.destaque-pico {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  border-left: 5px solid var(--cor-principal);
+  border-radius: 10px;
+}
+
+.pico-icone {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.pico-rotulo {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--cor-texto-suave);
+}
+
+.pico-valor {
+  display: block;
+  font-size: 1.25rem;
+  color: var(--cor-escura);
+  margin: 2px 0;
+}
+
+.destaque-pico small {
+  color: var(--cor-texto);
+  font-size: 0.88rem;
+}
+
+.subtitulo-bloco {
+  margin: 22px 0 12px;
+  font-size: 1.05rem;
+  color: var(--cor-escura);
+}
+
+.grafico-barras {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.barra-topo {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.92rem;
+  margin-bottom: 6px;
+}
+
+.barra-trilha {
+  width: 100%;
+  height: 14px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.barra-preenchimento {
+  height: 100%;
+  min-width: 6px;
+  background: linear-gradient(90deg, var(--cor-principal), var(--cor-escura));
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+.registro-item {
+  align-items: center;
+}
+
+.registro-volume {
+  color: var(--cor-texto-suave);
+}
+
+.botao-remover {
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.botao-remover:hover {
+  background: #fecaca;
+}
+
+/* ============================================================
+   9. RODAPÉ
+   ============================================================ */
+.rodape {
+  background: #073b53;
+  color: #e8f5fa;
+  padding: 22px 0;
+  text-align: center;
+  margin-top: 30px;
+}
+
+.rodape p {
+  margin: 4px 0;
+}
+
+.rodape a {
+  color: #7dd3fc;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.rodape a:hover {
+  color: #ffffff;
+}
+
+/* ============================================================
+   10. RESPONSIVIDADE
+   ============================================================ */
+@media (max-width: 700px) {
+  .cabecalho > .container {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .duas-colunas {
+    grid-template-columns: 1fr;
+  }
+
+  .secao {
+    padding: 32px 0;
+  }
+
+  .formulario,
+  .resultado,
+  .painel-consumo {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 600px) {
+  .cartoes {
+    grid-template-columns: 1fr;
+  }
+
+  .destaque-pico {
+    align-items: flex-start;
+  }
+
+  .registro-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
